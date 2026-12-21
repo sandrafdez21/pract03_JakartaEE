@@ -13,7 +13,7 @@
     <modules>
 		<module>uchotelescommon</module>
 		<module>ucHotelesBusiness</module>
-		<module>ucHotelesDAO</module>
+		<module>uchotelesdao</module>
 	</modules>
 
     <properties>
