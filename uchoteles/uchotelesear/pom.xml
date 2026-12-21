@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>es.unican.ps</groupId>
+		<artifactId>uchoteles</artifactId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>ucHotelesEAR</artifactId>
+
+	<packaging>ear</packaging>
+
+	<dependencies>
+
+		<dependency>
+			<groupId>es.unican.ps</groupId>
+			<artifactId>ucHotelesBusiness</artifactId>
+			<version>1.0-SNAPSHOT</version>
+			<type>ejb</type>
+		</dependency>
+
+		<dependency>
+			<groupId>es.unican.ps</groupId>
+			<artifactId>ucHotelesDAO</artifactId>
+			<version>1.0-SNAPSHOT</version>
+			<type>ejb</type>
+		</dependency>
+
+		<dependency>
+			<groupId>es.unican.ps</groupId>
+			<artifactId>uchotelescommon</artifactId>
+			<version>1.0-SNAPSHOT</version>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<finalName>ucHotelesEAR</finalName>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-ear-plugin</artifactId>
+				<version>3.3.0</version>
+				<configuration>
+					<defaultLibBundleDir>lib</defaultLibBundleDir>
+					<modules>
+						<ejbModule>
+							<groupId>es.unican.ps</groupId>
+							<artifactId>ucHotelesBusiness</artifactId>
+							<bundleFileName>ucHotelesBusiness.jar</bundleFileName>
+						</ejbModule>
+						<ejbModule>
+							<groupId>es.unican.ps</groupId>
+							<artifactId>ucHotelesDAO</artifactId>
+							<bundleFileName>ucHotelesDAO.jar</bundleFileName>
+						</ejbModule>
+						<!-- Librería: va a la carpeta lib del ear -->
+						<jarModule>
+							<groupId>es.unican.ps</groupId>
+							<artifactId>uchotelescommon</artifactId>
+							<bundleFileName>ucHotelesCommon.jar</bundleFileName>
+						</jarModule>
+					</modules>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

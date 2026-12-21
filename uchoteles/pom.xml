@@ -15,6 +15,7 @@
 		<module>ucHotelesBusiness</module>
 		<module>uchotelesdao</module>
 		<module>uchotelesintegracion</module>
+		<module>uchotelesear</module>
 	</modules>
 
     <properties>
