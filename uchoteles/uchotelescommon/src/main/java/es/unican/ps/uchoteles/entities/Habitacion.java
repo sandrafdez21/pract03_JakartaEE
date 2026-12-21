@@ -25,7 +25,7 @@ public class Habitacion implements Serializable{
 
     @Column(name="precNoch")
     private double precioPorNoche;
-    @Column(name="disponibl")
+    @Column(name="dispo")
     private int disponibles;
 
     @Enumerated(EnumType.STRING)
@@ -35,6 +35,19 @@ public class Habitacion implements Serializable{
         this.precioPorNoche = precioPorNoche;
         this.disponibles = disponibles;
         this.tipo = tipo;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Habitacion)) return false;
+        Habitacion otra = (Habitacion) o;
+        return id != 0 && id == otra.getId();
+    }
+
+    @Override
+    public int hashCode() {
+        return Habitacion.class.hashCode();
     }
 
 }

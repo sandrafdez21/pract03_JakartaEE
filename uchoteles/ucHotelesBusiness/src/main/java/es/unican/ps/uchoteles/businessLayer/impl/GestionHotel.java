@@ -6,7 +6,8 @@ import es.unican.ps.uchoteles.businessLayer.IBusquedaHotelLocal;
 import es.unican.ps.uchoteles.businessLayer.IBusquedaHotelRemote;
 import es.unican.ps.uchoteles.businessLayer.IGestionHotelLocal;
 import es.unican.ps.uchoteles.businessLayer.IGestionHotelRemote;
-import es.unican.ps.uchoteles.daoLayer.IHotelesDAO;
+import es.unican.ps.uchoteles.daoLayer.DataAccessException;
+import es.unican.ps.uchoteles.daoLayer.IHotelesDAOLocal;
 import es.unican.ps.uchoteles.entities.Habitacion;
 import es.unican.ps.uchoteles.entities.Hotel;
 import es.unican.ps.uchoteles.entities.TipoHabitacion;
@@ -17,10 +18,10 @@ import jakarta.ejb.Stateless;
 public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, IGestionHotelLocal, IGestionHotelRemote {
 
     @EJB
-    private IHotelesDAO hotelesDAO;
+    private IHotelesDAOLocal hotelesDAO;
 
     @Override
-    public Boolean anhadirTipoHabitacion(String nombreHotel, Habitacion habitacion) {
+    public Boolean anhadirTipoHabitacion(String nombreHotel, Habitacion habitacion) throws DataAccessException {
         
         Hotel hotel = buscarHotelNombre(nombreHotel);
         hotel.getHabitaciones().add(habitacion);
@@ -30,7 +31,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
     }
 
     @Override
-    public Hotel modificarHabitaciones(String nombreHotel, List<Habitacion> habitaciones) {
+    public Hotel modificarHabitaciones(String nombreHotel, List<Habitacion> habitaciones) throws DataAccessException {
         Hotel hotel = buscarHotelNombre(nombreHotel);
         
         hotel.setHabitaciones(habitaciones);
@@ -41,7 +42,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
     }
 
     @Override
-    public Boolean eliminarTipoHabitacion(String nombreHotel, TipoHabitacion tipoHabitacion) {
+    public Boolean eliminarTipoHabitacion(String nombreHotel, TipoHabitacion tipoHabitacion) throws DataAccessException {
         Hotel hotel = buscarHotelNombre(nombreHotel);
         
         Habitacion habitacionAEliminar = null;
@@ -65,7 +66,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
     }
 
     @Override
-    public Hotel buscarHotelNombre(String nombreHotel) {
+    public Hotel buscarHotelNombre(String nombreHotel) throws DataAccessException {
         if (nombreHotel == null || nombreHotel.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre del hotel no puede estar vacío");
         }
@@ -74,7 +75,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
     }
 
     @Override
-    public List<Hotel> buscarHotelesLocalidad(String localidad) {
+    public List<Hotel> buscarHotelesLocalidad(String localidad) throws DataAccessException {
         if (localidad == null || localidad.trim().isEmpty()) {
         throw new IllegalArgumentException("La localidad no puede estar vacía");
     }

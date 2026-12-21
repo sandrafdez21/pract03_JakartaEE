@@ -17,7 +17,7 @@ import org.mockito.MockitoAnnotations;
 
 import es.unican.ps.uchoteles.businessLayer.IGestionReservasCliente.FechasNoValidasException;
 import es.unican.ps.uchoteles.daoLayer.DataAccessException;
-import es.unican.ps.uchoteles.daoLayer.IReservasDAO;
+import es.unican.ps.uchoteles.daoLayer.IReservasDAOLocal;
 import es.unican.ps.uchoteles.entities.Categoria;
 import es.unican.ps.uchoteles.entities.Habitacion;
 import es.unican.ps.uchoteles.entities.Hotel;
@@ -28,7 +28,7 @@ import es.unican.ps.uchoteles.entities.TipoHabitacion;
 public class GestionReservasTest {
     
     @Mock
-    private IReservasDAO reservasDAO;
+    private IReservasDAOLocal reservasDAO;
 
     private GestionReservas sut;
 
@@ -177,7 +177,7 @@ public class GestionReservasTest {
         LocalDate fechaEntrada = LocalDate.of(2026, 11, 22);
         LocalDate fechaSalida = LocalDate.of(2026, 11, 25);
 
-        when(reservasDAO.reservasPorHotel(hotel1)).thenThrow(new DataAccessException());
+        when(reservasDAO.reservasPorHotel(hotel1)).thenThrow(new DataAccessException("Error en el acceso a datos"));
 
         assertThrows(DataAccessException.class, () -> {
             sut.consultarDisponibilidad(hotel1, fechaEntrada, fechaSalida);

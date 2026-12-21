@@ -13,9 +13,9 @@ import es.unican.ps.uchoteles.businessLayer.IGestionReservasClienteRemote;
 import es.unican.ps.uchoteles.businessLayer.IGestionReservasGerenteLocal;
 import es.unican.ps.uchoteles.businessLayer.IGestionReservasGerenteRemote;
 import es.unican.ps.uchoteles.daoLayer.DataAccessException;
-import es.unican.ps.uchoteles.daoLayer.IClientesDAO;
-import es.unican.ps.uchoteles.daoLayer.IHotelesDAO;
-import es.unican.ps.uchoteles.daoLayer.IReservasDAO;
+import es.unican.ps.uchoteles.daoLayer.IClientesDAOLocal;
+import es.unican.ps.uchoteles.daoLayer.IHotelesDAOLocal;
+import es.unican.ps.uchoteles.daoLayer.IReservasDAOLocal;
 import es.unican.ps.uchoteles.entities.Cliente;
 import es.unican.ps.uchoteles.entities.Habitacion;
 import es.unican.ps.uchoteles.entities.Hotel;
@@ -34,29 +34,25 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
         IGestionReservasGerenteLocal, IGestionReservasGerenteRemote {
 
     @EJB
-    private IReservasDAO reservasDAO;
+    private IReservasDAOLocal reservasDAO;
 
     @EJB
-    private IClientesDAO clientesDAO;
+    private IClientesDAOLocal clientesDAO;
 
     @EJB
-    private IHotelesDAO hotelesDAO;
+    private IHotelesDAOLocal hotelesDAO;
 
     @Resource
     private TimerService timerService;
 
-    // Cola thread-safe compartida entre las instancias del pool @Stateless con los bloqueos activos
     private static final Queue<Reserva> reservasBloqueadas = new ConcurrentLinkedQueue<>();
 
-    // 10 minutos en milisegundos (10 * 60 * 1000)
     private static final long TIEMPO_BLOQUEO_MS = 10 * 60 * 1000L;
 
-    // Constructor sin parámetros obligatorio para que el contenedor EJB gestione el bean
     public GestionReservas() {
     }
 
-    // Constructor de utilidad para inyección en pruebas unitarias
-    public GestionReservas(IReservasDAO reservasDAO) {
+    public GestionReservas(IReservasDAOLocal reservasDAO) {
         this.reservasDAO = reservasDAO;
     }
 
@@ -102,6 +98,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
 
             if (disponibles > 0) {
                 Habitacion h2 = new Habitacion(h.getPrecioPorNoche(), disponibles, h.getTipo());
+                h2.setId(h.getId());
                 habitacionesDisponibles.add(h2);
             }
         }
@@ -110,7 +107,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
     }
 
     @Override
-    public Reserva consultarReserva(int id, String dni) {
+    public Reserva consultarReserva(int id, String dni) throws DataAccessException {
         Reserva reserva = reservasDAO.reserva(id);
 
         if (reserva == null) {
@@ -125,7 +122,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
     }
 
     @Override
-    public Reserva cancelarReserva(int id, String dni) {
+    public Reserva cancelarReserva(int id, String dni) throws DataAccessException {
 
         Reserva reserva = consultarReserva(id, dni);
 
@@ -171,7 +168,6 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
 
         reserva.setImporte(importeTotal);
 
-        // Añadir la reserva a la cola de bloqueos y programar un timer de un solo disparo no persistente
         reservasBloqueadas.add(reserva);
         TimerConfig config = new TimerConfig(reserva, false);
         timerService.createSingleActionTimer(TIEMPO_BLOQUEO_MS, config);
@@ -183,7 +179,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
      * Método callback invocado por el contenedor EJB al expirar los 10 minutos.
      */
     @Timeout
-    public void liberarHabitaciones(Timer timer) {
+    private void liberarHabitaciones(Timer timer) {
         Serializable info = timer.getInfo();
         if (info instanceof Reserva) {
             reservasBloqueadas.remove((Reserva) info);
@@ -191,13 +187,11 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
     }
 
     @Override
-    public int reservar(Reserva reserva) {
-        // 1. Comprobar que el bloqueo temporal sigue activo y retirarlo de la cola
+    public int reservar(Reserva reserva) throws DataAccessException {
         if (!reservasBloqueadas.remove(reserva)) {
             throw new IllegalStateException("El tiempo de bloqueo de las habitaciones ha expirado");
         }
 
-        // 2. Cancelar el temporizador pendiente asociado a esta reserva si sigue activo
         if (timerService != null) {
             for (Timer t : timerService.getTimers()) {
                 if (reserva.equals(t.getInfo())) {
@@ -207,7 +201,6 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
             }
         }
 
-        // 3. Persistir cliente (si no existe) y guardar la reserva definitiva
         Cliente cliente = reserva.getCliente();
 
         Cliente clienteExistente = clientesDAO.cliente(cliente.getDni());

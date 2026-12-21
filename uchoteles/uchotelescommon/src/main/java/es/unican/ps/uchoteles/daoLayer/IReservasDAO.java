@@ -6,10 +6,10 @@ import es.unican.ps.uchoteles.entities.Hotel;
 import es.unican.ps.uchoteles.entities.Reserva;
 
 public interface IReservasDAO {
-    public Reserva crearReserva(Reserva reserva);
-    public Reserva reserva(int id);
-    public List<Reserva> reservas();
-    public Boolean modificarReserva(Reserva reserva);
-    public Reserva eliminarReserva(Reserva reserva);
+    public Reserva crearReserva(Reserva reserva) throws DataAccessException;
+    public Reserva reserva(int id) throws DataAccessException;
+    public List<Reserva> reservas() throws DataAccessException;
+    public Boolean modificarReserva(Reserva reserva) throws DataAccessException;
+    public Reserva eliminarReserva(Reserva reserva) throws DataAccessException;
     public List<Reserva> reservasPorHotel(Hotel hotel) throws DataAccessException;
 }

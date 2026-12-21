@@ -16,8 +16,8 @@ public interface IGestionReservasCliente {
 	}
 
     public List<Habitacion> consultarDisponibilidad(Hotel hotel, LocalDate fechaEntrada, LocalDate fechaSalida) throws DataAccessException, FechasNoValidasException;
-    public Reserva consultarReserva(int id, String dni);
-    public Reserva cancelarReserva(int id, String dni);
-    public int reservar(Reserva reserva);
+    public Reserva consultarReserva(int id, String dni) throws DataAccessException;
+    public Reserva cancelarReserva(int id, String dni) throws DataAccessException;
+    public int reservar(Reserva reserva) throws DataAccessException;
     public double bloquearHabitaciones(Reserva reserva) throws DataAccessException;
 }
