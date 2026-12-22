@@ -11,15 +11,20 @@ import es.unican.ps.uchoteles.daoLayer.IHotelesDAOLocal;
 import es.unican.ps.uchoteles.entities.Habitacion;
 import es.unican.ps.uchoteles.entities.Hotel;
 import es.unican.ps.uchoteles.entities.TipoHabitacion;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 
+@DeclareRoles({"CLIENTE","GERENTE"})
 @Stateless
 public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, IGestionHotelLocal, IGestionHotelRemote {
 
     @EJB
     private IHotelesDAOLocal hotelesDAO;
 
+    @RolesAllowed("GERENTE")
     @Override
     public Boolean anhadirTipoHabitacion(String nombreHotel, Habitacion habitacion) throws DataAccessException {
         
@@ -30,6 +35,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
         
     }
 
+    @RolesAllowed("GERENTE")
     @Override
     public Hotel modificarHabitaciones(String nombreHotel, List<Habitacion> habitaciones) throws DataAccessException {
         Hotel hotel = buscarHotelNombre(nombreHotel);
@@ -41,6 +47,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
         return hotel;
     }
 
+    @RolesAllowed("GERENTE")
     @Override
     public Boolean eliminarTipoHabitacion(String nombreHotel, TipoHabitacion tipoHabitacion) throws DataAccessException {
         Hotel hotel = buscarHotelNombre(nombreHotel);
@@ -65,6 +72,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
         return true; 
     }
 
+    @PermitAll
     @Override
     public Hotel buscarHotelNombre(String nombreHotel) throws DataAccessException {
         if (nombreHotel == null || nombreHotel.trim().isEmpty()) {
@@ -74,6 +82,7 @@ public class GestionHotel implements IBusquedaHotelLocal, IBusquedaHotelRemote, 
         return hotelesDAO.hotel(nombreHotel);
     }
 
+    @PermitAll
     @Override
     public List<Hotel> buscarHotelesLocalidad(String localidad) throws DataAccessException {
         if (localidad == null || localidad.trim().isEmpty()) {

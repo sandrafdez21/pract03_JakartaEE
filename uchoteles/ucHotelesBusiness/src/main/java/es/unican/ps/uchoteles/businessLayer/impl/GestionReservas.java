@@ -22,6 +22,9 @@ import es.unican.ps.uchoteles.entities.Hotel;
 import es.unican.ps.uchoteles.entities.Reserva;
 import es.unican.ps.uchoteles.entities.ReservaTipoHabitacion;
 import jakarta.annotation.Resource;
+import jakarta.annotation.security.DeclareRoles;
+import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 import jakarta.ejb.Timeout;
@@ -29,6 +32,7 @@ import jakarta.ejb.Timer;
 import jakarta.ejb.TimerConfig;
 import jakarta.ejb.TimerService;
 
+@DeclareRoles({"CLIENTE","GERENTE"})
 @Stateless
 public class GestionReservas implements IGestionReservasClienteLocal, IGestionReservasClienteRemote,
         IGestionReservasGerenteLocal, IGestionReservasGerenteRemote {
@@ -69,6 +73,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
         return todas;
     }
 
+    @PermitAll
     @Override
     public List<Habitacion> consultarDisponibilidad(Hotel hotel, LocalDate fechaEntrada, LocalDate fechaSalida)
             throws DataAccessException, FechasNoValidasException {
@@ -106,6 +111,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
         return habitacionesDisponibles;
     }
 
+    @PermitAll
     @Override
     public Reserva consultarReserva(int id, String dni) throws DataAccessException {
         Reserva reserva = reservasDAO.reserva(id);
@@ -121,6 +127,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
         return reserva;
     }
 
+    @PermitAll
     @Override
     public Reserva cancelarReserva(int id, String dni) throws DataAccessException {
 
@@ -133,6 +140,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
         return reservasDAO.eliminarReserva(reserva);
     }
 
+    @PermitAll
     @Override
     public double bloquearHabitaciones(Reserva reserva) throws DataAccessException {
         long nochesTotales = ChronoUnit.DAYS.between(reserva.getFechaEntrada(), reserva.getFechaSalida());
@@ -185,6 +193,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
         }
     }
 
+    @PermitAll
     @Override
     public int reservar(Reserva reserva) throws DataAccessException {
         if (!reservasBloqueadas.remove(reserva)) {
@@ -215,6 +224,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
         return reservaCreada.getId();
     }
 
+    @RolesAllowed("GERENTE")
     @Override
     public List<Reserva> consultarReservasHotel(String nombreHotel) throws DataAccessException {
         return reservasDAO.reservasPorHotel(hotelesDAO.hotel(nombreHotel));
