@@ -36,6 +36,13 @@
 			<version>1.0-SNAPSHOT</version>
 		</dependency>
 
+		<dependency>
+			<groupId>es.unican.ps</groupId>
+			<artifactId>ucHotelesWeb</artifactId>
+			<version>1.0-SNAPSHOT</version>
+			<type>war</type>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -64,6 +71,12 @@
 							<artifactId>uchotelescommon</artifactId>
 							<bundleFileName>ucHotelesCommon.jar</bundleFileName>
 						</jarModule>
+						<webModule>
+							<groupId>es.unican.ps</groupId>
+							<artifactId>ucHotelesWeb</artifactId>
+							<bundleFileName>ucHotelesWeb.war</bundleFileName>
+							<contextRoot>/UCHoteles</contextRoot>
+						</webModule>
 					</modules>
 				</configuration>
 			</plugin>

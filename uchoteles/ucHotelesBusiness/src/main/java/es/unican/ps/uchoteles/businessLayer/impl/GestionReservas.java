@@ -160,8 +160,7 @@ public class GestionReservas implements IGestionReservasClienteLocal, IGestionRe
             }
 
             if (disponiblesReales < cantidadSolicitada) {
-                throw new IllegalArgumentException("Habitación de tipo " + hab.getTipo() + " no disponible");
-            }
+                throw new IllegalArgumentException("No hay suficientes habitaciones del tipo " + hab.getTipo() + " disponibles");            }
 
             importeTotal = importeTotal + (hab.getPrecioPorNoche() * cantidadSolicitada * nochesTotales);
         }

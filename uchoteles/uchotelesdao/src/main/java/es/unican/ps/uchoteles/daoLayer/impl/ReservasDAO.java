@@ -31,6 +31,7 @@ public class ReservasDAO implements IReservasDAOLocal, IReservasDAORemote {
                 return null;
             }
             em.persist(reserva);
+            em.flush();
             return reserva;
         } catch (PersistenceException e) {
             throw new DataAccessException("Error en el Acceso de Datos", e);
