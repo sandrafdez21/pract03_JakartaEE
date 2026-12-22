@@ -23,14 +23,13 @@
 
 	<!-- Configuracion seguridad -->
 
-<!-- 	<security-constraint>
+ 	<security-constraint>
 		<web-resource-collection>
 			<web-resource-name>VE</web-resource-name>
-			<url-pattern>/*</url-pattern>
+			<url-pattern>/gerente/*</url-pattern>
 		</web-resource-collection>
 		<auth-constraint>
-			<role-name>PROFESOR</role-name>
-			<role-name>ALUMNO</role-name>
+			<role-name>GERENTE</role-name>
 		</auth-constraint>
 		<user-data-constraint>
 			<transport-guarantee>CONFIDENTIAL</transport-guarantee>
@@ -38,15 +37,15 @@
 	</security-constraint>
 
 	<security-role>
-		<role-name>PROFESOR</role-name>
+		<role-name>GERENTE</role-name>
 	</security-role>
 
 	<security-role>
-		<role-name>ALUMNO</role-name>
+		<role-name>CLIENTE</role-name>
 	</security-role>
 
 	<login-config>
 		<auth-method>BASIC</auth-method>
 		<realm-name>file</realm-name>
-	</login-config> -->
+	</login-config> 
 </web-app>
