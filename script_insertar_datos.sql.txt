@@ -1,0 +1,28 @@
+USE uchoteles;
+
+-- Hotel 1
+INSERT INTO hoteles (nombre, direc, localid, cat) VALUES ('Hotel 1', 'Dir1', 'Santander', '_4_STARS');
+SET @h1 = LAST_INSERT_ID();
+INSERT INTO habitaciones (precNoch, dispo, tipo, Hotel_FK) VALUES
+  (100, 5, 'DOBLE', @h1),
+  (50, 2, 'INDIVIDUAL', @h1),
+  (200, 1, 'SUITE', @h1);
+
+-- Hotel 2
+INSERT INTO hoteles (nombre, direc, localid, cat) VALUES ('Hotel 2', 'Dir2', 'Santander', '_3_STARS');
+SET @h2 = LAST_INSERT_ID();
+INSERT INTO habitaciones (precNoch, dispo, tipo, Hotel_FK) VALUES
+  (80, 2, 'DOBLE', @h2),
+  (45, 1, 'INDIVIDUAL', @h2);
+SET @dobleH2 = (SELECT id FROM habitaciones WHERE Hotel_FK = @h2 AND tipo = 'DOBLE');
+SET @indH2 = (SELECT id FROM habitaciones WHERE Hotel_FK = @h2 AND tipo = 'INDIVIDUAL');
+
+-- Reserva que ocupa todo Hotel 2 (caso 1 del plan)
+INSERT INTO clientes (dni, nombre, apelli1, apelli2, email)
+  VALUES ('99999999R', 'Cliente', 'Demo', 'Ocupacion', 'demo@ejemplo.es');
+INSERT INTO reservas (fechEntr, fechSali, importe, Hotel_FK, Clien_FK, numTarje, cvc, mesCaduc, anhoCadu, tipo)
+  VALUES ('2026-11-20', '2026-11-30', 2050, @h2, '99999999R', '4532015112830366', 123, 12, 2028, 'VISA');
+SET @r = LAST_INSERT_ID();
+INSERT INTO reservastipohabitacion (numHabs, Habit_FK, Reser_FK) VALUES
+  (2, @dobleH2, @r),
+  (1, @indH2, @r);

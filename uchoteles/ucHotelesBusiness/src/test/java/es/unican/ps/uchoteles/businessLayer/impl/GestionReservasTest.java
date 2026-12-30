@@ -38,7 +38,6 @@ public class GestionReservasTest {
     private Habitacion habitacionIndividual;
     private Habitacion habitacionDoble;
 
-
     @BeforeEach
     public void setUp() {
 
@@ -65,7 +64,6 @@ public class GestionReservasTest {
         LocalDate fechaEntrada = LocalDate.of(2026, 11, 22);
         LocalDate fechaSalida = LocalDate.of(2026, 11, 25);
 
-        // Creo una reserva con los datos necesarios solo
         Reserva reserva1 = new Reserva();
         reserva1.setFechaEntrada(LocalDate.of(2026, 11, 20));
         reserva1.setFechaSalida(LocalDate.of(2026, 11, 24));
@@ -77,7 +75,6 @@ public class GestionReservasTest {
         List<Reserva> reservas = new ArrayList<>();
         reservas.add(reserva1);
 
-        // Preparo el mock
         when(reservasDAO.reservasPorHotel(hotel1)).thenReturn(reservas);
 
         List<Habitacion> habitaciones = sut.consultarDisponibilidad(hotel1, fechaEntrada, fechaSalida);
@@ -97,7 +94,6 @@ public class GestionReservasTest {
         LocalDate fechaEntrada = LocalDate.of(2026, 11, 22);
         LocalDate fechaSalida = LocalDate.of(2026, 11, 25);
 
-        // Creo una reserva con los datos necesarios solo
         Reserva reserva1 = new Reserva();
         reserva1.setFechaEntrada(LocalDate.of(2026, 11, 25));
         reserva1.setFechaSalida(LocalDate.of(2026, 11, 28));
@@ -109,7 +105,6 @@ public class GestionReservasTest {
         List<Reserva> reservas = new ArrayList<>();
         reservas.add(reserva1);
 
-        // Preparo el mock
         when(reservasDAO.reservasPorHotel(hotel1)).thenReturn(reservas);
 
         List<Habitacion> habitaciones = sut.consultarDisponibilidad(hotel1, fechaEntrada, fechaSalida);
@@ -131,7 +126,6 @@ public class GestionReservasTest {
         LocalDate fechaEntrada = LocalDate.of(2026, 11, 22);
         LocalDate fechaSalida = LocalDate.of(2026, 11, 25);
 
-        // Creo una reserva con los datos necesarios solo
         Reserva reserva1 = new Reserva();
         reserva1.setFechaEntrada(LocalDate.of(2026, 11, 21));
         reserva1.setFechaSalida(LocalDate.of(2026, 11, 26));
@@ -143,7 +137,6 @@ public class GestionReservasTest {
         List<Reserva> reservas = new ArrayList<>();
         reservas.add(reserva1);
 
-        // Preparo el mock
         when(reservasDAO.reservasPorHotel(hotel1)).thenReturn(reservas);
 
         List<Habitacion> habitaciones = sut.consultarDisponibilidad(hotel1, fechaEntrada, fechaSalida);

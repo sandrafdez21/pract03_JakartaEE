@@ -75,6 +75,9 @@ public class ReservasDAOTest {
         return reserva;
     }
 
+    /**
+     * UCD.1a: Se añade una reserva no existente
+     */
     @Test
     public void testCrearReservaNoExistente() throws DataAccessException {
         Reserva reserva1 = crearReservaCompleta();
@@ -85,6 +88,9 @@ public class ReservasDAOTest {
         verify(em, times(1)).persist(reserva1);
     }
 
+    /**
+     * UCD.1b: Se trata de añadir una reserva nula
+     */
     @Test
     public void testCrearReservaNula() throws DataAccessException {
         Reserva reserva2 = null;
@@ -95,6 +101,9 @@ public class ReservasDAOTest {
         verify(em, never()).persist(any());
     }
 
+    /**
+     * UCD.1c: Excepción durante la persistencia de la reserva
+     */
     @Test
     public void testCrearReservaErrorPersistencia() {
         Reserva reserva3 = crearReservaCompleta();

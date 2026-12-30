@@ -126,7 +126,6 @@ public class ReservaBean implements Serializable {
                 return null;
             }
             if (cantidad != null && cantidad > 0) {
-                // Se usa la habitación real del hotel (no la copia de disponibilidad)
                 for (Habitacion real : hotelSeleccionado.getHabitaciones()) {
                     if (real.equals(disp)) {
                         pedidas.add(new ReservaTipoHabitacion(cantidad, real));
@@ -190,15 +189,24 @@ public class ReservaBean implements Serializable {
         return TipoTarjeta.values();
     }
 
+    /**
+     * Determina el mensaje del error.
+     */
     private String mensajeNegocio(Exception e) {
-        Throwable causa = (e instanceof EJBException && e.getCause() != null) ? e.getCause() : e;
-        if ((causa instanceof IllegalArgumentException || causa instanceof IllegalStateException)
+    Throwable causa = e;
+    if (e instanceof EJBException && e.getCause() != null) {
+        causa = e.getCause();
+    }        
+    if ((causa instanceof IllegalArgumentException || causa instanceof IllegalStateException)
                 && causa.getMessage() != null) {
             return causa.getMessage();
         }
         return "Error en acceso a datos";
     }
 
+    /**
+     * Muestra mensaje por pantalla.
+     */
     private void error(String clientId, String mensaje) {
         FacesContext ctx = FacesContext.getCurrentInstance();
         ctx.addMessage(clientId,

@@ -46,7 +46,7 @@
 	</dependencies>
 
 	<build>
-		<finalName>ucHotelesEAR</finalName>
+		<finalName>UCHoteles</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -58,23 +58,23 @@
 						<ejbModule>
 							<groupId>es.unican.ps</groupId>
 							<artifactId>ucHotelesBusiness</artifactId>
-							<bundleFileName>ucHotelesBusiness.jar</bundleFileName>
+							<bundleFileName>UCHotelesBusiness.jar</bundleFileName>
 						</ejbModule>
 						<ejbModule>
 							<groupId>es.unican.ps</groupId>
 							<artifactId>ucHotelesDAO</artifactId>
-							<bundleFileName>ucHotelesDAO.jar</bundleFileName>
+							<bundleFileName>UCHotelesDAO.jar</bundleFileName>
 						</ejbModule>
 						<!-- Librería: va a la carpeta lib del ear -->
 						<jarModule>
 							<groupId>es.unican.ps</groupId>
 							<artifactId>uchotelescommon</artifactId>
-							<bundleFileName>ucHotelesCommon.jar</bundleFileName>
+							<bundleFileName>UCHotelesCommon.jar</bundleFileName>
 						</jarModule>
 						<webModule>
 							<groupId>es.unican.ps</groupId>
 							<artifactId>ucHotelesWeb</artifactId>
-							<bundleFileName>ucHotelesWeb.war</bundleFileName>
+							<bundleFileName>UCHotelesWeb.war</bundleFileName>
 							<contextRoot>/UCHoteles</contextRoot>
 						</webModule>
 					</modules>
